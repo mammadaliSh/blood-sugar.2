@@ -1,6 +1,7 @@
 package com.mammadali.diabetes.diabetes_tracker.dao.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.mammadali.diabetes.diabetes_tracker.model.enums.Role;
 //import com.mammadali.diabetes.diabetes_tracker.model.enums.Status;kmmgkfdmgkfdmgvkfdmkgmfdkmkfdv
 import jakarta.persistence.*;
@@ -46,7 +47,7 @@ public class UserEntity implements UserDetails {
     @OneToMany(mappedBy = "user")
     @BatchSize(size = 10)
     @ToString.Exclude
-    @JsonBackReference
+    @JsonManagedReference
     private List<BloodSugarEntity> bloodSugarEntries;
 
     @Column(name = "created_at")
